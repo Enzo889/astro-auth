@@ -3,7 +3,7 @@
 ---
 
 <nav class="flex justify-between px-20 py-10 items-center bg-white">
-  <h1 class="text-xl text-gray-800 font-bold">Astro Auth</h1>
+  <h1 class="text-xl text-gray-800 font-bold"><a href="/"> Astro Auth </a></h1>
   <div class="flex items-center">
     <div class="flex items-center">
       <svg
@@ -28,8 +28,18 @@
       />
     </div>
     <ul class="flex items-center space-x-6">
-      <li class="font-semibold text-gray-700">Home</li>
-      <li class="font-semibold text-gray-700">Articles</li>
+      <li class="font-semibold text-gray-700"><a href="/">Home</a></li>
+      <li class="font-semibold text-white">
+        <a
+          href="/protected"
+          class="bg-red-400 p-2 rounded-lg hover:bg-red-500 transition-colors"
+          >Protected
+        </a>
+      </li>
+      <li class="font-semibold text-gray-700"><a href="/login">Login</a></li>
+      <li class="font-semibold text-gray-700">
+        <a href="/register">Register</a>
+      </li>
       <li>
         <svg
           xmlns="http://www.w3.org/2000/svg"
