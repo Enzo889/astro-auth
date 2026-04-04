@@ -1,5 +1,8 @@
 ---
 import AuthLayout from "@/layouts/AuthLayout.astro";
+
+const email = Astro.cookies.get("email")?.value ?? "";
+const rememberMe = !!email; // true if email is not empty, transform string to boolean
 ---
 
 <AuthLayout>
@@ -8,7 +11,7 @@ import AuthLayout from "@/layouts/AuthLayout.astro";
       <h3 class="font-semibold text-2xl text-gray-800">Register</h3>
       <p class="text-gray-500">Please register to your account.</p>
     </div>
-    <div class="space-y-5">
+    <form class="space-y-5">
       <div class="space-y-2">
         <label class="text-sm font-medium text-gray-700 tracking-wide"
           >Name</label
@@ -17,6 +20,7 @@ import AuthLayout from "@/layouts/AuthLayout.astro";
           class="w-full text-base px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-400"
           placeholder="Enter your name"
           type="text"
+          name="name"
         />
       </div>
 
@@ -28,6 +32,8 @@ import AuthLayout from "@/layouts/AuthLayout.astro";
           class="w-full text-base px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-400"
           placeholder="mail@gmail.com"
           type="email"
+          name="email"
+          value={email}
         />
       </div>
       <div class="space-y-2">
@@ -38,6 +44,7 @@ import AuthLayout from "@/layouts/AuthLayout.astro";
           class="w-full content-center text-base px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-green-400"
           placeholder="Enter your password"
           type="password"
+          name="password"
         />
       </div>
       <div class="flex flex-col items-start space-y-2">
@@ -46,6 +53,7 @@ import AuthLayout from "@/layouts/AuthLayout.astro";
             id="remember_me"
             name="remember_me"
             type="checkbox"
+            checked={rememberMe}
             class="h-4 w-4 bg-blue-500 focus:ring-blue-400 border-gray-300 rounded"
           />
           <label for="remember_me" class="ml-2 block text-sm text-gray-800">
@@ -61,12 +69,13 @@ import AuthLayout from "@/layouts/AuthLayout.astro";
       <div>
         <button
           type="submit"
-          class="w-full flex justify-center bg-green-400 hover:bg-green-500 text-gray-100 p-3 rounded-full tracking-wide font-semibold shadow-lg cursor-pointer transition ease-in duration-500"
+          id="btn-submit"
+          class="disabled:opacity-50 disabled:cursor-not-allowed w-full flex justify-center bg-green-400 hover:bg-green-500 text-gray-100 p-3 rounded-full tracking-wide font-semibold shadow-lg cursor-pointer transition ease-in duration-500"
         >
           Sign in
         </button>
       </div>
-    </div>
+    </form>
     <div class="pt-5 text-center text-gray-400 text-xs">
       <span>
         Copyright © 2021-{new Date().getFullYear()}
@@ -81,3 +90,29 @@ import AuthLayout from "@/layouts/AuthLayout.astro";
     </div>
   </div>
 </AuthLayout>
+
+<script>
+  import { actions } from "astro:actions";
+
+  const form = document.querySelector("form") as HTMLFormElement;
+  const btnSubmit = document.querySelector("#btn-submit") as HTMLButtonElement;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    btnSubmit.setAttribute("disabled", "disabled");
+
+    const formData = new FormData(form);
+
+    const { data, error } = await actions.registerUser(formData);
+
+    if (error) {
+      console.log(error.message);
+    }
+
+    if (data) {
+      console.log(data);
+    }
+
+    btnSubmit.removeAttribute("disabled");
+  });
+</script>
