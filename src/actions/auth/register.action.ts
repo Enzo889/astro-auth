@@ -1,5 +1,12 @@
+import { firebase } from "@/firebase/config";
 import { z } from "astro/zod";
 import { defineAction } from "astro:actions";
+import {
+  createUserWithEmailAndPassword,
+  sendEmailVerification,
+  updateProfile,
+  type AuthError,
+} from "firebase/auth";
 
 export const registerUser = defineAction({
   accept: "form",
@@ -21,6 +28,46 @@ export const registerUser = defineAction({
       });
     }
 
-    return { ok: true, msg: "User registered successfully" };
+    try {
+      const userCredential = await createUserWithEmailAndPassword(
+        firebase.auth,
+        email,
+        password,
+      );
+
+      //update user profile
+
+      await updateProfile(firebase.auth.currentUser!, {
+        displayName: name,
+      });
+
+      //email verification
+      await sendEmailVerification(firebase.auth.currentUser!, {
+        url: "http://localhost:4321/protected?emailVerified=true",
+      });
+
+      // return user data
+      return {
+        uid: userCredential.user.uid,
+        email: userCredential.user.email,
+        emailVerified: userCredential.user.emailVerified,
+      };
+    } catch (error) {
+      const firebaseError = error as AuthError;
+
+      if (firebaseError.code === "auth/email-already-in-use") {
+        throw new Error("El correo ya está en uso");
+      }
+
+      if (firebaseError.code === "auth/invalid-email") {
+        throw new Error("El correo es inválido");
+      }
+
+      if (firebaseError.code === "auth/weak-password") {
+        throw new Error("La contraseña es muy débil");
+      }
+
+      throw new Error("Error al registrar el usuario");
+    }
   },
 });

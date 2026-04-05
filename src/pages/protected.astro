@@ -1,30 +1,65 @@
 ---
+import { firebase } from "@/firebase/config";
 import MainLayout from "@/layouts/MainLayout.astro";
+
+const firebaseUser = firebase.auth.currentUser;
+
+if (!firebaseUser) {
+  return Astro.redirect("/login");
+}
+
+await firebaseUser?.reload();
+const { displayName, email, photoURL, emailVerified } = firebaseUser;
+const userName = displayName || "user not found";
 ---
 
 <MainLayout title="Protected Page">
-  <div class="flex flex-col items-center justify-center space-y-5">
-    <h1 class="text-4xl">Protected Page</h1>
-    <p>
-      Lorem ipsum, dolor sit amet consectetur adipisicing elit. Ipsa omnis
-      temporibus atque voluptatum explicabo adipisci doloremque voluptas
-      quisquam reprehenderit aliquam molestiae eius eum quam dolorum ratione nam
-      numquam veniam distinctio quasi, impedit nisi fugiat. Magnam sapiente id
-      ipsa optio, aliquid iste pariatur, a iure fugit esse delectus! Illum quos
-      similique consectetur quia neque quaerat, laudantium eaque eligendi eius
-      ab. Odit dolor dignissimos illum sapiente ea ex quo fugit illo voluptatem
-      quas exercitationem mollitia nulla, alias dolores reiciendis nemo eligendi
-      quis.
-    </p>
-
-    <p>
-      Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quasi
-      consequatur labore expedita ea optio voluptatem consectetur veniam beatae
-      officia eos dolorem libero debitis minima pariatur vel fuga asperiores,
-      omnis, aut quibusdam rerum placeat magnam reprehenderit deleniti? Quaerat
-      unde excepturi neque soluta cum ducimus! Vel, nihil.
-    </p>
-
-    <button class="bg-red-400 text-white px-4 py-2 rounded-lg">Logout</button>
+  <div
+    id="container"
+    class="bg-gray-200 font-sans my-5 w-full flex flex-row justify-center items-center"
+  >
+    <div class="card w-96 mx-auto bg-white shadow-xl hover:shadow">
+      {
+        photoURL ? (
+          <img
+            class="w-32 mx-auto rounded-full -mt-20 border-8 border-white"
+            src={photoURL}
+            alt=""
+          />
+        ) : (
+          <div class="w-32 h-32 mx-auto rounded-full -mt-20 border-8 border-white bg-gray-300 flex justify-center items-center">
+            <span class="text-white text-3xl font-extrabold">
+              {userName.substring(0, 2)}
+            </span>
+          </div>
+        )
+      }
+      <div class="text-center mt-2 text-3xl font-medium">{userName}</div>
+      <div class="text-center mt-2 font-light text-sm">{email}</div>
+      <div class="text-center font-normal text-lg">
+        {emailVerified ? "Email verificado" : "Email no verificado"}
+      </div>
+      <div class="px-6 text-center mt-2 font-light text-sm">
+        <p>Front end Developer, avid reader. Love to take a long walk, swim</p>
+      </div>
+      <hr class="mt-8" />
+      <div class="flex p-4">
+        <div class="w-1/2 text-center">
+          <span class="font-bold">1.8 k</span> Followers
+        </div>
+        <div class="w-0 border border-gray-300"></div>
+        <div class="w-1/2 text-center">
+          <span class="font-bold">2.0 k</span> Following
+        </div>
+      </div>
+    </div>
   </div>
 </MainLayout>
+
+<style>
+  #container {
+    corner-shape: squircle;
+    border-radius: 500px;
+    height: 400px;
+  }
+</style>

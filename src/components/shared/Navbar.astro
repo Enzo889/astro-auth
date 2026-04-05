@@ -36,7 +36,12 @@
           >Protected
         </a>
       </li>
-      <li class="font-semibold text-gray-700"><a href="/login">Login</a></li>
+      <li
+        id="logout"
+        class="font-semibold text-gray-700 hover:border-red-400 border-x-2 border-transparent hover:border-x-2 p-2 rounded-lg transition-colors"
+      >
+        <a href="#">LogOut</a>
+      </li>
       <li class="font-semibold text-gray-700">
         <a href="/register">Register</a>
       </li>
@@ -95,3 +100,14 @@
     </ul>
   </div>
 </nav>
+
+<script>
+  import { actions } from "astro:actions";
+
+  const logOutElem = document.querySelector("#logout") as HTMLLIElement;
+
+  logOutElem.addEventListener("click", () => {
+    actions.logout();
+    window.location.href = "/";
+  });
+</script>

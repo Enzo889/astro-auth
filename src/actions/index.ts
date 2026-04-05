@@ -1,6 +1,9 @@
-import { registerUser } from "./auth";
+import { registerUser, logout, loginUser, loginWithGoogle } from "./auth";
 
 export const server = {
   //actions
   registerUser,
+  logout,
+  loginUser,
+  loginWithGoogle,
 };
