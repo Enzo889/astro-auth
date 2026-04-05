@@ -3,15 +3,16 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 // TODO: Add SDKs for Firebase products that you want to use
 // https://firebase.google.com/docs/web/setup#available-libraries
+const apiKey = import.meta.env;
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyDaHXKq6owXTt47BWesALA2gWZiluBuM58",
-  authDomain: "astro-auth-ts.firebaseapp.com",
-  projectId: "astro-auth-ts",
-  storageBucket: "astro-auth-ts.firebasestorage.app",
-  messagingSenderId: "776192846015",
-  appId: "1:776192846015:web:50c244660965e58c7a7e0a",
+  apiKey: apiKey.PUBLIC_API_KEY,
+  authDomain: apiKey.PUBLIC_AUTH_DOMAIN,
+  projectId: apiKey.PUBLIC_PROJECT_ID,
+  storageBucket: apiKey.PUBLIC_STORAGE_BUCKET,
+  messagingSenderId: apiKey.PUBLIC_MESSAGING_SENDER_ID,
+  appId: apiKey.PUBLIC_APP_ID,
 };
 
 // Initialize Firebase

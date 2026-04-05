@@ -43,7 +43,7 @@ export const registerUser = defineAction({
 
       //email verification
       await sendEmailVerification(firebase.auth.currentUser!, {
-        url: "http://localhost:4321/protected?emailVerified=true",
+        url: `${import.meta.env.PUBLIC_WEBSITE_URL}/protected?emailVerified=true`,
       });
 
       // return user data

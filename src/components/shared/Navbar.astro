@@ -1,5 +1,5 @@
 ---
-
+const { IsLoggedIn } = Astro.locals;
 ---
 
 <nav class="flex justify-between px-20 py-10 items-center bg-white">
@@ -29,22 +29,33 @@
     </div>
     <ul class="flex items-center space-x-6">
       <li class="font-semibold text-gray-700"><a href="/">Home</a></li>
-      <li class="font-semibold text-white">
-        <a
-          href="/protected"
-          class="bg-red-400 p-2 rounded-lg hover:bg-red-500 transition-colors"
-          >Protected
-        </a>
-      </li>
-      <li
-        id="logout"
-        class="font-semibold text-gray-700 hover:border-red-400 border-x-2 border-transparent hover:border-x-2 p-2 rounded-lg transition-colors"
-      >
-        <a href="#">LogOut</a>
-      </li>
-      <li class="font-semibold text-gray-700">
-        <a href="/register">Register</a>
-      </li>
+      {
+        IsLoggedIn && (
+          <li class="font-semibold text-white">
+            <a
+              href="/protected"
+              class="bg-red-400 p-2 rounded-lg hover:bg-red-500 transition-colors"
+            >
+              Protected
+            </a>
+          </li>
+        )
+      }
+
+      {
+        IsLoggedIn ? (
+          <li
+            id="logout"
+            class="font-semibold text-gray-700 hover:border-red-400 border-x-2 border-transparent hover:border-x-2 p-2 rounded-lg transition-colors"
+          >
+            <a href="#">LogOut</a>
+          </li>
+        ) : (
+          <li class="font-semibold text-gray-700">
+            <a href="/register">Register</a>
+          </li>
+        )
+      }
       <li>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -106,8 +117,8 @@
 
   const logOutElem = document.querySelector("#logout") as HTMLLIElement;
 
-  logOutElem.addEventListener("click", () => {
-    actions.logout();
+  logOutElem.addEventListener("click", async () => {
+    await actions.logout();
     window.location.href = "/";
   });
 </script>

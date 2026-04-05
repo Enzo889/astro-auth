@@ -2,15 +2,15 @@
 import { firebase } from "@/firebase/config";
 import MainLayout from "@/layouts/MainLayout.astro";
 
-const firebaseUser = firebase.auth.currentUser;
+const { IsLoggedIn, user } = Astro.locals;
 
-if (!firebaseUser) {
+if (!IsLoggedIn) {
   return Astro.redirect("/login");
 }
 
-await firebaseUser?.reload();
-const { displayName, email, photoURL, emailVerified } = firebaseUser;
-const userName = displayName || "user not found";
+await firebase.auth.currentUser?.reload();
+const { avatar, email, emailVerified, name } = user;
+const userName = name || "user not found";
 ---
 
 <MainLayout title="Protected Page">
@@ -20,10 +20,10 @@ const userName = displayName || "user not found";
   >
     <div class="card w-96 mx-auto bg-white shadow-xl hover:shadow">
       {
-        photoURL ? (
+        avatar ? (
           <img
             class="w-32 mx-auto rounded-full -mt-20 border-8 border-white"
-            src={photoURL}
+            src={avatar}
             alt=""
           />
         ) : (
