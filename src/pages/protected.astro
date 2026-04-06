@@ -13,53 +13,72 @@ const { avatar, email, emailVerified, name } = user;
 const userName = name || "user not found";
 ---
 
-<MainLayout title="Protected Page">
+<MainLayout title="Protected Profile">
   <div
-    id="container"
-    class="bg-gray-200 font-sans my-5 w-full flex flex-row justify-center items-center"
+    class="font-sans w-full flex flex-col justify-center items-center py-10 h-full px-4"
   >
-    <div class="card w-96 mx-auto bg-white shadow-xl hover:shadow">
+    <div
+      class="card w-full max-w-sm mx-auto bg-white/60 backdrop-blur-md shadow-xl hover:shadow-2xl transition-shadow duration-500 border border-mocha-berry/10 rounded-[2.5rem] pb-8 mt-16 relative"
+    >
       {
         avatar ? (
           <img
-            class="w-32 mx-auto rounded-full -mt-20 border-8 border-white"
+            class="w-32 h-32 mx-auto rounded-full -mt-16 border-8 border-soft-vanilla object-cover shadow-sm bg-white"
             src={avatar}
-            alt=""
+            alt="User Avatar"
           />
         ) : (
-          <div class="w-32 h-32 mx-auto rounded-full -mt-20 border-8 border-white bg-gray-300 flex justify-center items-center">
-            <span class="text-white text-3xl font-extrabold">
+          <div class="w-32 h-32 mx-auto rounded-full -mt-16 border-8 border-soft-vanilla bg-mocha-berry flex justify-center items-center shadow-sm">
+            <span class="text-soft-vanilla text-4xl font-extrabold uppercase tracking-widest">
               {userName.substring(0, 2)}
             </span>
           </div>
         )
       }
-      <div class="text-center mt-2 text-3xl font-medium">{userName}</div>
-      <div class="text-center mt-2 font-light text-sm">{email}</div>
-      <div class="text-center font-normal text-lg">
-        {emailVerified ? "Email verificado" : "Email no verificado"}
+      <div
+        class="text-center mt-5 text-3xl font-black tracking-tight text-mocha-berry"
+      >
+        {userName}
       </div>
-      <div class="px-6 text-center mt-2 font-light text-sm">
-        <p>Front end Developer, avid reader. Love to take a long walk, swim</p>
+      <div class="text-center mt-1 font-medium text-sm text-mocha-berry/70">
+        {email}
       </div>
-      <hr class="mt-8" />
-      <div class="flex p-4">
-        <div class="w-1/2 text-center">
-          <span class="font-bold">1.8 k</span> Followers
+      <div class="text-center font-semibold text-xs mt-4">
+        <span
+          class={`px-4 py-1.5 rounded-full inline-flex items-center gap-1.5 shadow-sm border ${emailVerified ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-rose-50 text-rose-700 border-rose-200"}`}
+        >
+          <span
+            class={`w-2 h-2 rounded-full ${emailVerified ? "bg-emerald-500" : "bg-rose-500"}`}
+          ></span>
+          {emailVerified ? "Email Verified" : "Email Not Verified"}
+        </span>
+      </div>
+      <div
+        class="px-8 text-center mt-6 font-medium text-sm text-mocha-berry/85 leading-relaxed"
+      >
+        <p>
+          Astro Developer setting up Firebase Authentication. Secure, fast, and
+          beautifully designed.
+        </p>
+      </div>
+      <hr class="mt-8 border-mocha-berry/10 border-t-2 w-2/3 mx-auto" />
+      <div class="flex px-4 pt-6 text-mocha-berry">
+        <div class="flex-1 text-center">
+          <span class="font-black text-2xl block drop-shadow-sm">1.8k</span>
+          <span
+            class="text-[10px] uppercase font-bold tracking-widest opacity-60"
+            >Followers</span
+          >
         </div>
-        <div class="w-0 border border-gray-300"></div>
-        <div class="w-1/2 text-center">
-          <span class="font-bold">2.0 k</span> Following
+        <div class="w-0.5 bg-mocha-berry/10 rounded-full mx-2"></div>
+        <div class="flex-1 text-center">
+          <span class="font-black text-2xl block drop-shadow-sm">2.0k</span>
+          <span
+            class="text-[10px] uppercase font-bold tracking-widest opacity-60"
+            >Following</span
+          >
         </div>
       </div>
     </div>
   </div>
 </MainLayout>
-
-<style>
-  #container {
-    corner-shape: squircle;
-    border-radius: 500px;
-    height: 400px;
-  }
-</style>

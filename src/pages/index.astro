@@ -2,6 +2,72 @@
 import MainLayout from "@/layouts/MainLayout.astro";
 ---
 
-<MainLayout title="Homepage">
-  <h1 class="text-blue-500 text-6xl font-bold">astro</h1>
+<MainLayout title="Firebase Auth + Astro Example">
+  <div
+    class="flex flex-col items-center justify-center flex-grow py-16 px-4 text-center"
+  >
+    <h1
+      class="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-mocha-berry drop-shadow-sm"
+    >
+      Astro <span class="text-rose-800">+</span> Firebase
+    </h1>
+    <p
+      class="text-xl md:text-2xl max-w-2xl text-mocha-berry/80 mb-10 leading-relaxed"
+    >
+      Welcome to this reference implementation. Discover how to seamlessly
+      integrate
+      <strong class="font-semibold text-mocha-berry"
+        >Firebase Authentication</strong
+      > with
+      <strong class="font-semibold text-mocha-berry">Astro</strong> using server-side
+      rendering, cookies, and server actions.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+      <div
+        class="bg-white/40 p-6 rounded-2xl shadow-sm border border-mocha-berry/10 transition-all duration-500 hover:shadow-md hover:-translate-y-1"
+      >
+        <h2 class="text-2xl font-bold mb-3 text-mocha-berry">Secure</h2>
+        <p class="text-mocha-berry/80">
+          Implements HTTP-only cookies and proper CSRF protections via Astro
+          server actions.
+        </p>
+      </div>
+      <div
+        class="bg-white/40 p-6 rounded-2xl shadow-sm border border-mocha-berry/10 transition-all duration-500 hover:shadow-md hover:-translate-y-1"
+      >
+        <h2 class="text-2xl font-bold mb-3 text-mocha-berry">Fast</h2>
+        <p class="text-mocha-berry/80">
+          Leverages Astro's server-side rendering (SSR) for fast page loads
+          without client-side jumping.
+        </p>
+      </div>
+      <div
+        class="bg-white/40 p-6 rounded-2xl shadow-sm border border-mocha-berry/10 transition-all duration-500 hover:shadow-md hover:-translate-y-1"
+      >
+        <h2 class="text-2xl font-bold mb-3 text-mocha-berry">Simple</h2>
+        <p class="text-mocha-berry/80">
+          Uses standard Web API components to handle Firebase Auth state
+          robustly.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex space-x-4">
+      <a
+        href="/login"
+        class="bg-mocha-berry text-soft-vanilla px-8 py-3 rounded-full font-bold text-lg hover:bg-rose-900 transition-colors shadow-md"
+      >
+        Get Started
+      </a>
+      <a
+        href="https://docs.astro.build/en/guides/backend/firebase/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-transparent border-2 border-mocha-berry text-mocha-berry px-8 py-3 rounded-full font-bold text-lg hover:bg-mocha-berry hover:text-soft-vanilla transition-colors"
+      >
+        Read Docs
+      </a>
+    </div>
+  </div>
 </MainLayout>

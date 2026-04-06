@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+@theme {
+  --color-mocha-berry: #7B4955;
+  --color-soft-vanilla: #F4EDDB;
+}

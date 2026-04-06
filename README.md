@@ -1,43 +1,57 @@
-# Astro Starter Kit: Minimal
+# Astro Auth Example 🔥🚀
 
-```sh
-pnpm create astro@latest -- --template minimal
+A complete and modern reference implementation for **Firebase Authentication** using **Astro**, focusing on security, performance, and beautiful aesthetics.
+
+This project demonstrates how to handle authentication robustly via **Astro Server Actions** and **HTTP-only cookies**, keeping the frontend secure and fast through SSR (Server-Side Rendering).
+
+## ✨ Features
+
+- **Secure by Default:** Utilizes HTTP-only cookies and CSRF protections built into Astro server actions, avoiding client-side state vulnerabilities.
+- **Fast & SEO Friendly:** Next-generation SSR powers instant page loads without client-side jumping or hydration flashes.
+- **Modern Aesthetic:** Sophisticated custom design system using Tailwind CSS v4, built around a curated color palette:
+  - **Mocha Berry:** `#7B4955`
+  - **Soft Vanilla:** `#F4EDDB`
+- **Dynamic Interactions:** Refined hover states, micro-animations, and frosted glass (backdrop-blur) effects for a premium feel.
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js `22.12.0` or higher
+- A Firebase project with Authentication enabled (Email/Password & Google Auth)
+
+### Environment Setup
+
+1. Clone this repository.
+2. Rename `.env.template` to `.env`.
+3. Add your Firebase admin and client credentials.
+
+### Installation & Execution
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start local development server
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Visit `http://localhost:4321` to see the application in action.
 
-## 🚀 Project Structure
+## 🗂️ Project Structure
 
-Inside of your Astro project, you'll see the following folders and files:
+- `src/actions/`: Astro Server Actions handling Firebase logic (login, logout, register).
+- `src/components/`: Reusable UI elements, including the sophisticated `Navbar.astro`.
+- `src/layouts/`: Core layout wrappers enforcing the Vanilla & Mocha Berry aesthetic.
+- `src/pages/`: Main application routes (Home, Login, Register, Protected Profile, 404).
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## 🛠️ Stack
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- **Framework:** [Astro](https://astro.build)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com)
+- **Auth Service:** [Firebase](https://firebase.google.com)
+- **Deployment Build:** `@astrojs/netlify`
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 💡 Why Astro + Firebase?
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+This repository is perfect for developers moving away from heavy SPAs who want to deliver ship-ready, secure authentication flows utilizing Web APIs and Astro's powerful server capabilities.
